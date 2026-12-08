@@ -1,16 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useRef, useState, type RefObject } from "react";
-import {
-  ArrowUp,
-  Check,
-  ChevronDown,
-  LayoutGrid,
-  Monitor,
-  Plus,
-  Search,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUp, Check, ChevronDown, LayoutGrid, Monitor, Search, Sparkles } from "lucide-react";
 import { DESIGN_MODES, type DesignMode } from "@/lib/design-generator";
+import heroBackground from "@/assets/cta-sky.jpg";
 import s1 from "@/assets/showcase-1.jpg";
 import s2 from "@/assets/showcase-2.jpg";
 import s3 from "@/assets/showcase-3.jpg";
@@ -174,92 +166,97 @@ function Index() {
       <SiteHeader onNewProject={focusHeroPrompt} />
 
       <main>
-        <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
-              <Sparkles className="h-3 w-3" />
-              Codebox design workspace
-            </div>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-neutral-950 sm:text-5xl md:text-6xl">
-              From prompt to polished
-              <br className="hidden sm:block" /> design.
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-neutral-600 sm:text-base">
-              Describe your idea and Codebox builds a complete, editable starting point.
-            </p>
-            <div id="hero-prompt" className="mx-auto mt-7 max-w-2xl">
-              <PromptInput
-                placeholder="A calm landing page for a modern skincare brand…"
-                textareaRef={heroPromptRef}
-              />
-            </div>
-          </div>
-
-          <div className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-t-2xl border border-b-0 border-neutral-200 bg-neutral-50 shadow-[0_24px_70px_-30px_rgba(15,23,42,0.28)] sm:mt-16">
-            <div className="flex h-10 items-center justify-between border-b border-neutral-200 bg-white px-3">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+        <section className="relative isolate -mt-[68px] overflow-hidden pt-[68px]">
+          <img
+            src={heroBackground}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
+          />
+          <div aria-hidden="true" className="home-hero-wash absolute inset-0 -z-10" />
+          <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20">
+            <div className="mx-auto max-w-3xl text-center">
+              <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
+                <Sparkles className="h-3 w-3" />
+                Codebox design workspace
               </div>
-              <span className="rounded-md bg-neutral-100 px-8 py-1 text-[10px] text-neutral-400">
-                preview.create.design
-              </span>
-              <Monitor className="h-3.5 w-3.5 text-neutral-400" />
+              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-neutral-950 sm:text-5xl md:text-6xl">
+                From prompt to polished
+                <br className="hidden sm:block" /> design.
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-neutral-600 sm:text-base">
+                Describe your idea and Codebox builds a complete, editable starting point.
+              </p>
+              <div id="hero-prompt" className="mx-auto mt-7 max-w-2xl">
+                <PromptInput
+                  placeholder="A calm landing page for a modern skincare brand…"
+                  textareaRef={heroPromptRef}
+                />
+              </div>
             </div>
-            <div className="grid h-[320px] grid-cols-[56px_1fr] sm:h-[390px] sm:grid-cols-[150px_1fr]">
-              <aside className="border-r border-neutral-200 bg-white p-2">
-                <div className="mb-3 flex h-7 items-center gap-2 rounded-lg bg-neutral-100 px-2 text-[10px] font-medium text-neutral-700">
-                  <LayoutGrid className="h-3 w-3" />
-                  <span className="hidden sm:inline">Generations</span>
+
+            <div className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-t-2xl border border-b-0 border-neutral-200 bg-neutral-50 shadow-[0_24px_70px_-30px_rgba(15,23,42,0.28)] sm:mt-16">
+              <div className="flex h-10 items-center justify-between border-b border-neutral-200 bg-white px-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
                 </div>
-                {[0, 1, 2].map((item) => (
-                  <div
-                    key={item}
-                    className={`mb-2 rounded-lg border p-1.5 ${
-                      item === 0
-                        ? "border-blue-200 bg-blue-50"
-                        : "border-neutral-200 bg-white"
-                    }`}
-                  >
-                    <img
-                      src={showcase[item]}
-                      alt=""
-                      className="h-12 w-full rounded-md object-cover sm:h-16"
-                    />
-                    <div className="mt-1 hidden text-[9px] font-medium text-neutral-700 sm:block">
-                      Version {item + 1}
-                    </div>
+                <span className="rounded-md bg-neutral-100 px-8 py-1 text-[10px] text-neutral-400">
+                  preview.create.design
+                </span>
+                <Monitor className="h-3.5 w-3.5 text-neutral-400" />
+              </div>
+              <div className="grid h-[320px] grid-cols-[56px_1fr] sm:h-[390px] sm:grid-cols-[150px_1fr]">
+                <aside className="border-r border-neutral-200 bg-white p-2">
+                  <div className="mb-3 flex h-7 items-center gap-2 rounded-lg bg-neutral-100 px-2 text-[10px] font-medium text-neutral-700">
+                    <LayoutGrid className="h-3 w-3" />
+                    <span className="hidden sm:inline">Generations</span>
                   </div>
-                ))}
-              </aside>
-              <div className="overflow-hidden bg-[#f8fafc] p-3 sm:p-5">
-                <div className="mx-auto h-full max-w-3xl overflow-hidden rounded-xl border border-neutral-200 bg-white">
-                  <div className="flex h-10 items-center justify-between border-b border-neutral-100 px-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-5 w-5 rounded-md bg-neutral-900" />
-                      <span className="text-[10px] font-semibold text-neutral-800">LUMINA</span>
-                    </div>
-                    <div className="h-5 w-12 rounded-full bg-neutral-900" />
-                  </div>
-                  <div className="grid h-[calc(100%-40px)] grid-cols-2">
-                    <div className="flex flex-col justify-center px-5 sm:px-10">
-                      <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-blue-600">
-                        New essentials
-                      </span>
-                      <div className="mt-3 h-3 w-4/5 rounded bg-neutral-900" />
-                      <div className="mt-2 h-3 w-3/5 rounded bg-neutral-900" />
-                      <div className="mt-5 space-y-2">
-                        <div className="h-1.5 w-full rounded bg-neutral-200" />
-                        <div className="h-1.5 w-4/5 rounded bg-neutral-200" />
+                  {[0, 1, 2].map((item) => (
+                    <div
+                      key={item}
+                      className={`mb-2 rounded-lg border p-1.5 ${
+                        item === 0
+                          ? "border-blue-200 bg-blue-50"
+                          : "border-neutral-200 bg-white"
+                      }`}
+                    >
+                      <img
+                        src={showcase[item]}
+                        alt=""
+                        className="h-12 w-full rounded-md object-cover sm:h-16"
+                      />
+                      <div className="mt-1 hidden text-[9px] font-medium text-neutral-700 sm:block">
+                        Version {item + 1}
                       </div>
-                      <div className="mt-5 h-7 w-20 rounded-md bg-blue-600" />
                     </div>
-                    <img
-                      src={s5}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
+                  ))}
+                </aside>
+                <div className="overflow-hidden bg-[#f8fafc] p-3 sm:p-5">
+                  <div className="mx-auto h-full max-w-3xl overflow-hidden rounded-xl border border-neutral-200 bg-white">
+                    <div className="flex h-10 items-center justify-between border-b border-neutral-100 px-3">
+                      <div className="flex items-center gap-2">
+                        <span className="h-5 w-5 rounded-md bg-neutral-900" />
+                        <span className="text-[10px] font-semibold text-neutral-800">LUMINA</span>
+                      </div>
+                      <div className="h-5 w-12 rounded-full bg-neutral-900" />
+                    </div>
+                    <div className="grid h-[calc(100%-40px)] grid-cols-2">
+                      <div className="flex flex-col justify-center px-5 sm:px-10">
+                        <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-blue-600">
+                          New essentials
+                        </span>
+                        <div className="mt-3 h-3 w-4/5 rounded bg-neutral-900" />
+                        <div className="mt-2 h-3 w-3/5 rounded bg-neutral-900" />
+                        <div className="mt-5 space-y-2">
+                          <div className="h-1.5 w-full rounded bg-neutral-200" />
+                          <div className="h-1.5 w-4/5 rounded bg-neutral-200" />
+                        </div>
+                        <div className="mt-5 h-7 w-20 rounded-md bg-blue-600" />
+                      </div>
+                      <img src={s5} alt="" className="h-full w-full object-cover" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -317,14 +314,17 @@ function Index() {
             </div>
             <div className="mt-10 grid gap-3 md:grid-cols-3">
               {[
-                ["Prompt to production", "Generate complete, intentional layouts from a plain-language brief."],
-                ["Chat to iterate", "Refine copy, hierarchy, and style with follow-up instructions."],
+                [
+                  "Prompt to production",
+                  "Generate complete, intentional layouts from a plain-language brief.",
+                ],
+                [
+                  "Chat to iterate",
+                  "Refine copy, hierarchy, and style with follow-up instructions.",
+                ],
                 ["Preview to export", "Inspect the live result and move from draft to delivery."],
               ].map(([title, description]) => (
-                <div
-                  key={title}
-                  className="rounded-2xl border border-neutral-200 bg-white p-5"
-                >
+                <div key={title} className="rounded-2xl border border-neutral-200 bg-white p-5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                     <Sparkles className="h-4 w-4" />
                   </div>
@@ -351,9 +351,7 @@ function Index() {
                   type="button"
                   onClick={() => setBilling(option)}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize ${
-                    billing === option
-                      ? "bg-white text-neutral-900 shadow-sm"
-                      : "text-neutral-500"
+                    billing === option ? "bg-white text-neutral-900 shadow-sm" : "text-neutral-500"
                   }`}
                 >
                   {option}
@@ -380,7 +378,12 @@ function Index() {
                 name: "Max",
                 price: billing === "monthly" ? "$59" : "$49",
                 description: "For teams that ship.",
-                features: ["Everything in Pro", "Team workspaces", "Permissions", "Dedicated support"],
+                features: [
+                  "Everything in Pro",
+                  "Team workspaces",
+                  "Permissions",
+                  "Dedicated support",
+                ],
               },
             ].map((plan) => (
               <div
@@ -431,9 +434,7 @@ function Index() {
         <section id="faq" className="border-t border-neutral-200 bg-neutral-50/60">
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-24">
             <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">
-                FAQ
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">FAQ</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-neutral-950">
                 Frequently asked
               </h2>

@@ -3,6 +3,11 @@
 @import "tw-animate-css";
 
 @layer base {
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+
   body {
     font-family: 'Inter', system-ui, sans-serif;
   }
@@ -238,4 +243,12 @@ html[data-theme="dark"] .shadow-xs,
 html[data-theme="dark"] .shadow-sm,
 html[data-theme="dark"] .shadow-lg {
   --tw-shadow-color: rgba(0, 0, 0, 0.28);
+}
+
+.home-hero-wash {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 28%), rgb(255 255 255 / 58%) 55%, #fff);
+}
+
+html[data-theme="dark"] .home-hero-wash {
+  background: linear-gradient(to bottom, rgb(13 17 23 / 35%), rgb(13 17 23 / 72%) 55%, #0d1117);
 }

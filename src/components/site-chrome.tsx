@@ -16,8 +16,8 @@ export function SiteHeader({ onNewProject }: { onNewProject?: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 bg-transparent px-4 pt-3">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-neutral-200/80 bg-transparent px-4 backdrop-blur-xl sm:px-6">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
@@ -77,7 +77,7 @@ export function SiteHeader({ onNewProject }: { onNewProject?: () => void }) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-neutral-200 px-4 py-2 md:hidden"
+          className="mx-auto mt-2 max-w-6xl rounded-2xl border border-neutral-200/80 bg-transparent px-4 py-2 backdrop-blur-xl md:hidden"
         >
           {pageLinks.map((page) => (
             <Link
